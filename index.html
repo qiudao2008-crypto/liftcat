@@ -64,13 +64,17 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
 .stamps h2{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .stamps h2 i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stamp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.stamp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:10px}
+.stamp .snum{grid-row:1/3;grid-column:1;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:600 13px var(--font);display:flex;align-items:center;justify-content:center}
+.stamp .sname{grid-column:2}
 .stamp .sname{font-weight:600;font-size:15px}
-.stamp .slast{grid-row:2;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stamp .sbtn{grid-row:1/3;grid-column:2;min-width:52px;min-height:40px;padding:0 10px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:600 14px var(--font);cursor:pointer}
+.stamp .slast{grid-row:2;grid-column:2;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stamp .sbtn{grid-row:1/3;grid-column:3;min-width:48px;min-height:40px;padding:0 8px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:600 14px var(--font);cursor:pointer}
 .stamp.today{background:var(--accent-soft);border-color:var(--accent)}
 .stamp.today .sbtn{background:var(--accent);color:var(--accent-ink)}
-.stamp.oldest .sname::after{content:" · 最久没练";font-weight:400;font-size:12px;color:var(--warn)}
+.stamp.oldest{border-color:var(--warn)}
+.stamp.oldest .snum{background:var(--warn);border-color:var(--warn);color:#fff}
+.stamp.oldest .slast{color:var(--warn)}
 .sbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .extra{margin:10px 2px 0;font-size:12px;color:var(--muted)}
 .extra a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -82,7 +86,7 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
 <div class="wrap">
   <h1><svg class="logo" viewBox="0 0 180 180" width="60" height="60" role="img" aria-label="举铃猫 logo"><rect x="2" y="2" width="176" height="176" rx="38" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><path d="M38 112 Q30 78 44 46" fill="none" stroke="#1c6e4c" stroke-width="4.5" stroke-linecap="round"/><path d="M142 106 Q152 76 136 46" fill="none" stroke="#1c6e4c" stroke-width="4.5" stroke-linecap="round"/><rect x="26" y="36" width="128" height="10" rx="5" fill="#1c6e4c"/><rect x="18" y="19" width="14" height="44" rx="6" fill="#1c6e4c"/><rect x="148" y="19" width="14" height="44" rx="6" fill="#1c6e4c"/><circle cx="44" cy="41" r="8" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><circle cx="136" cy="41" r="8" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><g transform="translate(14.4,20) scale(0.14)" fill="none" stroke="#1c6e4c" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"><path d="M335 955 L325 1040"/><path d="M395 965 L388 1030"/><path d="M735 945 L745 1015"/><path d="M780 925 L795 1000"/><path d="M225 575 L262 425 L385 468 Q480 425 575 435 L680 345 L765 495 C850 560 925 690 912 790 C900 880 760 950 560 955 C380 958 215 920 180 820 C160 740 185 640 225 575 Z" fill="#f7f6f3"/><path d="M345 492 Q470 445 568 450" stroke-width="16"/><path d="M365 580 Q420 505 498 582"/><path d="M508 558 L520 580" stroke-width="16"/><path d="M580 578 Q630 500 695 512"/><path d="M300 657 L478 640"/><path d="M600 632 L770 605"/><rect x="408" y="655" width="34" height="36" rx="6" fill="#1c6e4c" stroke="none"/><rect x="632" y="624" width="34" height="36" rx="6" fill="#1c6e4c" stroke="none"/><path d="M285 708 Q380 775 490 712"/><path d="M575 688 Q700 735 815 655"/><rect x="552" y="922" width="84" height="34" rx="6" fill="#1c6e4c" stroke="none" transform="rotate(-4 594 939)"/></g></svg>健身</h1>
   <ul class="rules"><li>Zone 2 有氧 (2-3 次/周, 30-40 分钟)</li><li>全局规则: 默认 3 * 12 (标了组数或次数的按标注), 最后一组留 1-2 次, 能做 12 次以上就加重</li></ul>
-  <section class="stamps" aria-label="健身戳"><h2><span>健身戳</span><i>练完点打卡, 记下今天的日期</i></h2><div class="sgrid"><div class="stamp" data-day="leg"><span class="sname">腿</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="back"><span class="sname">背</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="core"><span class="sname">核心臀</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="upper"><span class="sname">肩胸臂</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div></div></section>
+  <section class="stamps" aria-label="健身戳"><h2><span>健身戳</span><i>练完点打卡, 记下今天的日期</i></h2><div class="sgrid"><div class="stamp" data-day="leg"><span class="snum">1</span><span class="sname">腿</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="back"><span class="snum">2</span><span class="sname">背</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="core"><span class="snum">3</span><span class="sname">核心臀</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="upper"><span class="snum">4</span><span class="sname">肩胸臂</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div></div></section>
   <p class="extra">不常用: <a href="#flight" data-tab="flight">长途飞行</a> · <a href="#drive" data-tab="drive">长途开车</a></p>
   <nav class="bar" aria-label="训练日"><div class="tabs"><a class="tab" href="#daily" data-tab="daily">日常</a><a class="tab" href="#leg" data-tab="leg">腿</a><a class="tab" href="#back" data-tab="back">背</a><a class="tab" href="#core" data-tab="core">核心臀</a><a class="tab" href="#upper" data-tab="upper">肩胸臂</a></div></nav>
   <section class="panel" id="p-daily" data-tab="daily" hidden>
@@ -251,7 +255,7 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
         var k=el.dataset.day, l=last(k), t=el.querySelector('.slast'), b=el.querySelector('.sbtn');
         var isToday=l===now;
         if(!l){t.textContent='还没打卡'}
-        else{var n=ago(l), d=toDate(l); t.textContent=l.slice(5)+' 周'+wk[d.getDay()]+' · '+(n===0?'今天':n===1?'昨天':n+' 天前')}
+        else{var n=ago(l), isOld=all&&k===oldestKey&&!isToday; t.textContent=(isOld?'下一个':l.slice(5))+' · '+(n===0?'今天':n===1?'昨天':n+' 天前')}
         b.textContent=isToday?'取消':'打卡';
         b.setAttribute('aria-label',(isToday?'取消今天的打卡: ':'打卡: 今天练了')+names[k]);
         el.classList.toggle('today',isToday);
