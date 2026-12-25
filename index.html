@@ -253,9 +253,25 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
   (function(){
     var lis=[].slice.call(document.querySelectorAll('#p-daily .ex')), n=document.getElementById('daily-n'), r=document.getElementById('daily-reset');
     if(!n||!r) return;
-    function count(){n.textContent=lis.filter(function(li){return li.classList.contains('done')}).length+'/'+lis.length}
+    var rd={day:day,n:0,shown:0};
+    try{var o=JSON.parse(get('gym-rounds')||'{}'); if(o.day===day) rd={day:day,n:o.n||0,shown:o.shown||0}}catch(e){}
+    function nd(){return lis.filter(function(li){return li.classList.contains('done')}).length}
+    function cheer(){
+      var m=document.createElement('div');
+      m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','今天日常做完两轮了');
+      m.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.45)';
+      m.innerHTML='<div style="max-width:320px;padding:22px 20px 18px;border-radius:16px;background:var(--surface,#fff);color:var(--ink,#1c1c1a);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)"><div style="font-size:40px;line-height:1">🎉</div><h2 style="margin:10px 0 8px;font-size:19px">今天日常做完两轮了</h2><p style="margin:0 0 16px;font-size:15px;line-height:1.6">恭喜, 坚持得很好. 两轮都能做完, 说明可以加量了, 去找 Claude 加动作吧.</p><button type="button" style="min-width:120px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent,#1f6f4f);color:var(--accent-ink,#fff);font:600 16px var(--font,sans-serif);cursor:pointer">知道了</button></div>';
+      function close(){if(m.parentNode) m.parentNode.removeChild(m)}
+      m.addEventListener('click',function(e){if(e.target===m||e.target.tagName==='BUTTON') close()});
+      document.body.appendChild(m); m.querySelector('button').focus();
+    }
+    function count(){
+      var c=nd(); n.textContent=(rd.n>0?'第 '+(rd.n+1)+' 轮 ':'')+c+'/'+lis.length;
+      if(c===lis.length&&lis.length&&rd.n>=1&&!rd.shown){rd.shown=1; set('gym-rounds',JSON.stringify(rd)); cheer()}
+    }
     lis.forEach(function(li){li.querySelector('.num').addEventListener('click',count)});
     r.addEventListener('click',function(){
+      if(lis.length&&nd()===lis.length){rd.n++; set('gym-rounds',JSON.stringify(rd))}
       lis.forEach(function(li){var k=li.dataset.key; if(done[k]){delete done[k]; li.classList.remove('done'); li.querySelector('.num').setAttribute('aria-pressed','false')}});
       set('gym-done',JSON.stringify({day:day,keys:done})); count();
     });
