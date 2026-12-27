@@ -323,7 +323,7 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
   (function(){
     var el=document.getElementById('eye-row'); if(!el) return;
     var KEY='gym-eye', wk='日一二三四五六', list=[];
-    var ph=[{a:'2026-12-14',b:'2027-01-04',d:[0,1,2,3,4,5,6],t:'阶段 1 每天, 到 1/4'},{a:'2027-01-05',b:'2027-07-03',d:[2,4,6],t:'阶段 2 每周二四六, 到 7/3'},{a:'2027-07-07',b:'2028-07-05',d:[3,6],t:'阶段 3 每周三六, 到 2028/7/5'}];
+    var ph=[{a:'2026-12-14',b:'2027-01-04',d:[0,1,2,3,4,5,6],t:'阶段 1 每天, 到 1/4'},{a:'2027-01-05',b:'2027-07-03',d:[2,4,6],t:'阶段 2 每周二四六, 到 7/3'},{a:'2027-07-07',b:'2028-07-05',d:[3,6],t:'阶段 3 每周三六, 到 2028/7/5'},{a:'2028-07-08',b:'9999-12-31',d:[6],t:'阶段 4 每周六, 长期'}];
     try{list=JSON.parse(get(KEY)||'[]')||[]; if(!Array.isArray(list)) list=[]}catch(e){list=[]}
     function td(){return new Date().toLocaleDateString('en-CA')}
     function toDate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
