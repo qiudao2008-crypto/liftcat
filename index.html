@@ -76,6 +76,19 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
 .stamp.oldest{border-color:var(--warn)}
 .stamp.oldest .snum{background:var(--warn);border-color:var(--warn);color:#fff}
 .stamp.oldest .slast{color:var(--warn)}
+.eyerow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;margin-top:8px;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:10px}
+.eyerow .enum{grid-row:1/3;grid-column:1;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:600 13px var(--font);display:flex;align-items:center;justify-content:center}
+.eyerow .ename{grid-column:2;font-weight:600;font-size:15px}
+.eyerow .esub{grid-row:2;grid-column:2;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eyerow .ebtn{grid-row:1/3;grid-column:3;min-width:48px;min-height:40px;padding:0 8px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:600 14px var(--font);cursor:pointer}
+.eyerow .ebtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyerow.due{border-color:var(--warn)}
+.eyerow.due .enum{background:var(--warn);border-color:var(--warn);color:#fff}
+.eyerow.due .esub{color:var(--warn)}
+.eyerow.ok{background:var(--accent-soft);border-color:var(--accent)}
+.eyerow.ok .ebtn{background:var(--accent);color:var(--accent-ink)}
+.eyerow.rest .ename{color:var(--muted)}
+.eyerow.rest .enum,.eyerow.rest .ebtn{border-color:var(--line);color:var(--muted)}
 .sbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .extra{margin:10px 2px 0;font-size:12px;color:var(--muted)}
 .extra a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -89,7 +102,7 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
 <div class="wrap">
   <h1><svg class="logo" viewBox="0 0 180 180" width="60" height="60" role="img" aria-label="举铃猫 logo"><rect x="2" y="2" width="176" height="176" rx="38" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><path d="M38 112 Q30 78 44 46" fill="none" stroke="#1c6e4c" stroke-width="4.5" stroke-linecap="round"/><path d="M142 106 Q152 76 136 46" fill="none" stroke="#1c6e4c" stroke-width="4.5" stroke-linecap="round"/><rect x="26" y="36" width="128" height="10" rx="5" fill="#1c6e4c"/><rect x="18" y="19" width="14" height="44" rx="6" fill="#1c6e4c"/><rect x="148" y="19" width="14" height="44" rx="6" fill="#1c6e4c"/><circle cx="44" cy="41" r="8" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><circle cx="136" cy="41" r="8" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><g transform="translate(14.4,20) scale(0.14)" fill="none" stroke="#1c6e4c" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"><path d="M335 955 L325 1040"/><path d="M395 965 L388 1030"/><path d="M735 945 L745 1015"/><path d="M780 925 L795 1000"/><path d="M225 575 L262 425 L385 468 Q480 425 575 435 L680 345 L765 495 C850 560 925 690 912 790 C900 880 760 950 560 955 C380 958 215 920 180 820 C160 740 185 640 225 575 Z" fill="#f7f6f3"/><path d="M345 492 Q470 445 568 450" stroke-width="16"/><path d="M365 580 Q420 505 498 582"/><path d="M508 558 L520 580" stroke-width="16"/><path d="M580 578 Q630 500 695 512"/><path d="M300 657 L478 640"/><path d="M600 632 L770 605"/><rect x="408" y="655" width="34" height="36" rx="6" fill="#1c6e4c" stroke="none"/><rect x="632" y="624" width="34" height="36" rx="6" fill="#1c6e4c" stroke="none"/><path d="M285 708 Q380 775 490 712"/><path d="M575 688 Q700 735 815 655"/><rect x="552" y="922" width="84" height="34" rx="6" fill="#1c6e4c" stroke="none" transform="rotate(-4 594 939)"/></g></svg>健身</h1>
   <ul class="rules"><li>Zone 2 有氧 (2-3 次/周, 30-40 分钟)</li><li>目标体重: 75kg</li></ul>
-  <section class="stamps" aria-label="健身戳"><h2><span>健身戳</span><i>练完点打卡, 记下今天的日期</i></h2><div class="sgrid"><div class="stamp" data-day="leg"><span class="snum">1</span><span class="sname">腿</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="back"><span class="snum">2</span><span class="sname">背</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="core"><span class="snum">3</span><span class="sname">核心臀</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="upper"><span class="snum">4</span><span class="sname">肩胸臂</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div></div></section>
+  <section class="stamps" aria-label="健身戳"><h2><span>健身戳</span><i>练完点打卡, 记下今天的日期</i></h2><div class="sgrid"><div class="stamp" data-day="leg"><span class="snum">1</span><span class="sname">腿</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="back"><span class="snum">2</span><span class="sname">背</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="core"><span class="snum">3</span><span class="sname">核心臀</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="upper"><span class="snum">4</span><span class="sname">肩胸臂</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div></div><div class="eyerow" id="eye-row"><span class="enum">眼</span><span class="ename">眼睛练习</span><span class="esub"></span><button type="button" class="ebtn">打卡</button></div></section>
   <p class="extra"><span>不常用: <a href="#flight" data-tab="flight">长途飞行</a> · <a href="#drive" data-tab="drive">长途开车</a></span><a class="kneebtn" href="#knee" data-tab="knee">左膝专用</a></p>
   <nav class="bar" aria-label="训练日"><div class="tabs"><a class="tab" href="#daily" data-tab="daily">日常</a><a class="tab" href="#leg" data-tab="leg">腿</a><a class="tab" href="#back" data-tab="back">背</a><a class="tab" href="#core" data-tab="core">核心臀</a><a class="tab" href="#upper" data-tab="upper">肩胸臂</a></div></nav>
   <section class="panel" id="p-daily" data-tab="daily" hidden>
@@ -306,6 +319,30 @@ h3{font-size:17px;line-height:1.4;margin:6px 0 0;display:flex;flex-wrap:wrap;ali
         ck.tabs[id]=1; set('gym-cheer',JSON.stringify(ck)); pop(nm[id]+'计划完成了');
       })});
     });
+  })();
+  (function(){
+    var el=document.getElementById('eye-row'); if(!el) return;
+    var KEY='gym-eye', wk='日一二三四五六', list=[];
+    var ph=[{a:'2026-12-14',b:'2027-01-04',d:[0,1,2,3,4,5,6],t:'阶段 1 每天, 到 1/4'},{a:'2027-01-05',b:'2027-07-03',d:[2,4,6],t:'阶段 2 每周二四六, 到 7/3'},{a:'2027-07-07',b:'2028-07-05',d:[3,6],t:'阶段 3 每周三六, 到 2028/7/5'}];
+    try{list=JSON.parse(get(KEY)||'[]')||[]; if(!Array.isArray(list)) list=[]}catch(e){list=[]}
+    function td(){return new Date().toLocaleDateString('en-CA')}
+    function toDate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+    function fmt(s){var d=toDate(s);return (d.getMonth()+1)+'/'+d.getDate()+' 周'+wk[d.getDay()]}
+    function phase(s){for(var i=0;i<ph.length;i++){if(s>=ph[i].a&&s<=ph[i].b&&ph[i].d.indexOf(toDate(s).getDay())>=0) return ph[i]} return null}
+    function next(s){var d=toDate(s);for(var i=0;i<14;i++){d.setDate(d.getDate()+1);var x=d.toLocaleDateString('en-CA');if(phase(x)) return x} return null}
+    function paint(){
+      var now=td(), p=phase(now), done=list.indexOf(now)>=0, nx=next(now), nt=nx?'下次 '+fmt(nx):'计划已结束';
+      el.className='eyerow '+(done?'ok':p?'due':'rest');
+      el.querySelector('.ename').textContent='眼睛练习 · '+(done?'今天已练':p?'今天该练':'今天不用练');
+      el.querySelector('.esub').textContent=fmt(now)+' · '+(done||!p?nt:p.t);
+      var b=el.querySelector('.ebtn'); b.textContent=done?'✓':p?'打卡':'补打'; b.setAttribute('aria-pressed',done?'true':'false');
+    }
+    el.querySelector('.ebtn').addEventListener('click',function(){
+      var now=td(), i=list.indexOf(now); if(i>=0) list.splice(i,1); else list.push(now);
+      set(KEY,JSON.stringify(list)); paint();
+    });
+    document.addEventListener('visibilitychange',function(){if(!document.hidden) paint()});
+    paint();
   })();
   (function(){
     var KEY='gym-stamps', names={leg:'腿',back:'背',core:'核心臀',upper:'肩胸臂'}, wk='日一二三四五六';
