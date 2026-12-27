@@ -246,6 +246,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
   var ids=[].map.call(document.querySelectorAll('.panel'),function(p){return p.dataset.tab});
   var day=new Date().toLocaleDateString('en-CA'), done={};
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&new Date().toLocaleDateString('en-CA')!==day) location.reload()});
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   try{var d=JSON.parse(get('gym-done')||'{}'); if(d.day===day) done=d.keys||{}}catch(e){}
   function show(id){
@@ -267,7 +268,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
     var lis=[].slice.call(document.querySelectorAll('#p-daily .ex')), n=document.getElementById('daily-n'), r=document.getElementById('daily-reset');
     if(!n||!r) return;
     var rd={day:day,n:0,shown:0};
-    try{var o=JSON.parse(get('gym-rounds')||'{}'); if(o.day===day) rd={day:day,n:o.n||0,shown:o.shown===1?2:(o.shown||0)}}catch(e){}
+    try{var o=JSON.parse(get('gym-rounds')||'{}'); if(o.day===day) rd={day:day,n:o.n||0,shown:o.shown||0}}catch(e){}
     function nd(){return lis.filter(function(li){return li.classList.contains('done')}).length}
     function cheer(k){
       var big=k>=2, sz=Math.min(104+(k-2)*22,170), fs=Math.min(22+(k-2)*3,32), cn=['','','两','三','四','五','六','七','八','九','十'][k]||k, t=big?(k===2?'两轮完成!':k===3?'三轮全部完成!':'第'+cn+'轮也拿下了!'):'今天的日常完成了';
