@@ -96,6 +96,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
 .syncrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:28px 2px 0;font-size:12px;color:var(--muted)}
 .syncrow button,.syncrow a{padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .syncrow input{flex:1 1 140px;min-width:0;min-height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.syncrow.on span:first-child::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--accent)}
 .syncrow button:focus-visible,.syncrow a:focus-visible,.syncrow input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .extra{margin:10px 2px 0;font-size:12px;color:var(--muted)}
 .extra a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -491,7 +492,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
     function connected(){var a=J(AUTH,null);return !!(a&&a.r)}
     function link(t,fn){var b=document.createElement('button'); b.type='button'; b.textContent=t; b.addEventListener('click',fn); return b}
     function paint(){
-      row.textContent=''; row.hidden=false;
+      row.textContent=''; row.hidden=false; row.className='syncrow'+(connected()&&!msg?' on':'');
       var s=document.createElement('span'); row.appendChild(s);
       if(!connected()){
         s.textContent=msg||'打卡同步: 未连接';
@@ -500,7 +501,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
         return;
       }
       var at=+get(AT)||0, d=new Date(at);
-      s.textContent=msg||(at?'已同步 '+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2):'已连接 Dropbox');
+      s.textContent=msg||(at?'自动同步中 · 上次 '+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2):'自动同步中');
       row.appendChild(link('立即同步',function(){sync()}));
       row.appendChild(link('断开',function(){
         var a=J(AUTH,null); del(AUTH); msg=''; paint();
