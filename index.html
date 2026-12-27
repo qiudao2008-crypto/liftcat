@@ -551,6 +551,8 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
     };
     document.addEventListener('visibilitychange',function(){if(!document.hidden) sync()});
     window.addEventListener('online',sync);
+    window.addEventListener('focus',sync);
+    setInterval(function(){if(!document.hidden) sync()},30000);
     var qs=new URLSearchParams(location.search), code=qs.get('code');
     if(code||qs.get('error')){
       history.replaceState(null,'',location.pathname+location.hash);
