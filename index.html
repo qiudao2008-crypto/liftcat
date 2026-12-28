@@ -368,22 +368,24 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
       document.body.appendChild(m); m.querySelector('button').focus();
     }
     (function(){
-      var n=document.getElementById('daily-n'), r=document.getElementById('daily-reset'), se=document.getElementById('daily-s'), T={};
+      var n=document.getElementById('daily-n'), r=document.getElementById('daily-reset'), se=document.getElementById('daily-s'), T={}, A={};
       if(!n||!r) return;
-      ['flight','drive'].forEach(function(t){var ol=document.querySelector('#p-'+t+' ol.list'); if(ol) T[t]=[].slice.call(ol.querySelectorAll('.ex'))});
+      ['flight','drive'].forEach(function(t){var ol=document.querySelector('#p-'+t+' ol.list'); if(ol){T[t]=[].slice.call(ol.querySelectorAll('.ex')); A[t]=[].slice.call(document.querySelectorAll('#p-'+t+' .ex'))}});
       function rounds(t){var k=0; for(var x in ck.tabs){if(x.indexOf(t+'~')===0) k=Math.max(k,+x.slice(t.length+1)||0)} return k}
-      function nd(t){return T[t].filter(function(li){return li.classList.contains('done')}).length}
-      function paint(){var t=cur; if(!T[t]) return; var k=rounds(t); n.textContent=(k>0?'第'+(k+1)+'轮 ':'')+nd(t)+'/'+T[t].length; if(se) se.hidden=true}
+      /* flight: the standing moves are due every second round, so even rounds need the whole page */
+      function G(t){return t==='flight'&&rounds(t)%2===1?A[t]:T[t]}
+      function nd(t){return G(t).filter(function(li){return li.classList.contains('done')}).length}
+      function paint(){var t=cur; if(!T[t]) return; var k=rounds(t); n.textContent=(k>0?'第'+(k+1)+'轮 ':'')+nd(t)+'/'+G(t).length; if(se) se.hidden=true}
       var say={flight:{t1:'长途飞行这一轮完成了',m1:'恭喜! 过一个小时也要拉伸哦.',tail:'过一个小时也要拉伸哦.'},drive:{t1:'开车这一轮完成了',m1:'恭喜! 下次停车休息时也要拉伸哦.',tail:'下次停车休息时也要拉伸哦. 这套已经难不倒你了, 去升级吧.'}};
       function tick(){
         paint(); var t=cur; if(!T[t]) return; var k=rounds(t)+1;
-        if(!T[t].length||nd(t)<T[t].length||ck.tabs[t+'!'+k]) return;
+        if(!G(t).length||nd(t)<G(t).length||ck.tabs[t+'!'+k]) return;
         ck.tabs[t+'!'+k]=1; set('gym-cheer',JSON.stringify(ck)); if(rfCheer) rfCheer(k,say[t]); else pop(say[t].t1,say[t].m1);
       }
-      Object.keys(T).forEach(function(t){T[t].forEach(function(li){li.querySelector('.num').addEventListener('click',tick)})});
+      Object.keys(T).forEach(function(t){A[t].forEach(function(li){li.querySelector('.num').addEventListener('click',tick)})});
       r.addEventListener('click',function(){
         var t=cur; if(!T[t]) return;
-        if(T[t].length&&nd(t)===T[t].length){ck.tabs[t+'~'+(rounds(t)+1)]=1; set('gym-cheer',JSON.stringify(ck))}
+        if(G(t).length&&nd(t)===G(t).length){ck.tabs[t+'~'+(rounds(t)+1)]=1; set('gym-cheer',JSON.stringify(ck))}
         [].forEach.call(document.querySelectorAll('#p-'+t+' .ex'),function(li){var k=li.dataset.key; if(done[k]){delete done[k]; li.classList.remove('done'); li.querySelector('.num').setAttribute('aria-pressed','false')}});
         set('gym-done',JSON.stringify({day:day,keys:done})); paint();
       });
