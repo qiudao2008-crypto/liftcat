@@ -92,6 +92,8 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
 .eyerow.ok .ebtn{background:var(--accent);color:var(--accent-ink)}
 .eyerow.rest .ename{color:var(--muted)}
 .eyerow.rest .enum,.eyerow.rest .ebtn{border-color:var(--line);color:var(--muted)}
+.stamps h2.dhead{margin:12px 0 8px}
+.sgrid .eyerow{margin-top:0}
 .sbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .syncrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:28px 2px 0;font-size:12px;color:var(--muted)}
 .syncrow button,.syncrow a{padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
@@ -110,7 +112,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
 <div class="wrap">
   <h1><svg class="logo" viewBox="0 0 180 180" width="60" height="60" role="img" aria-label="举铃猫 logo"><rect x="2" y="2" width="176" height="176" rx="38" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><path d="M38 112 Q30 78 44 46" fill="none" stroke="#1c6e4c" stroke-width="4.5" stroke-linecap="round"/><path d="M142 106 Q152 76 136 46" fill="none" stroke="#1c6e4c" stroke-width="4.5" stroke-linecap="round"/><rect x="26" y="36" width="128" height="10" rx="5" fill="#1c6e4c"/><rect x="18" y="19" width="14" height="44" rx="6" fill="#1c6e4c"/><rect x="148" y="19" width="14" height="44" rx="6" fill="#1c6e4c"/><circle cx="44" cy="41" r="8" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><circle cx="136" cy="41" r="8" fill="#f7f6f3" stroke="#1c6e4c" stroke-width="4"/><g transform="translate(14.4,20) scale(0.14)" fill="none" stroke="#1c6e4c" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"><path d="M335 955 L325 1040"/><path d="M395 965 L388 1030"/><path d="M735 945 L745 1015"/><path d="M780 925 L795 1000"/><path d="M225 575 L262 425 L385 468 Q480 425 575 435 L680 345 L765 495 C850 560 925 690 912 790 C900 880 760 950 560 955 C380 958 215 920 180 820 C160 740 185 640 225 575 Z" fill="#f7f6f3"/><path d="M345 492 Q470 445 568 450" stroke-width="16"/><path d="M365 580 Q420 505 498 582"/><path d="M508 558 L520 580" stroke-width="16"/><path d="M580 578 Q630 500 695 512"/><path d="M300 657 L478 640"/><path d="M600 632 L770 605"/><rect x="408" y="655" width="34" height="36" rx="6" fill="#1c6e4c" stroke="none"/><rect x="632" y="624" width="34" height="36" rx="6" fill="#1c6e4c" stroke="none"/><path d="M285 708 Q380 775 490 712"/><path d="M575 688 Q700 735 815 655"/><rect x="552" y="922" width="84" height="34" rx="6" fill="#1c6e4c" stroke="none" transform="rotate(-4 594 939)"/></g></svg>健身</h1>
   <ul class="rules"><li>Zone 2 有氧 (2-3 次/周, 30-40 分钟)</li><li>目标体重: 75kg</li></ul>
-  <section class="stamps" aria-label="健身戳"><h2><span>健身戳</span><i>练完点打卡, 记下今天的日期</i></h2><div class="sgrid"><div class="stamp" data-day="leg"><span class="snum">1</span><span class="sname">腿</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="back"><span class="snum">2</span><span class="sname">背</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="core"><span class="snum">3</span><span class="sname">核心臀</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="upper"><span class="snum">4</span><span class="sname">肩胸臂</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div></div><div class="eyerow" id="eye-row"><span class="enum">眼</span><span class="ename">眼睛练习</span><span class="esub"></span><button type="button" class="ebtn">打卡</button></div></section>
+  <section class="stamps" aria-label="健身戳"><h2><span>健身戳</span><i>练完点打卡, 记下今天的日期</i></h2><div class="sgrid"><div class="stamp" data-day="leg"><span class="snum">1</span><span class="sname">腿</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="back"><span class="snum">2</span><span class="sname">背</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="core"><span class="snum">3</span><span class="sname">核心臀</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div><div class="stamp" data-day="upper"><span class="snum">4</span><span class="sname">肩胸臂</span><span class="slast">还没打卡</span><button type="button" class="sbtn">打卡</button></div></div><h2 class="dhead"><span>每日打卡</span><i id="daily-date"></i></h2><div class="sgrid"><div class="eyerow" id="eye-row"><span class="enum">眼</span><span class="ename">眼睛</span><span class="esub"></span><button type="button" class="ebtn">打卡</button></div><div class="eyerow" id="word-row"><span class="enum">词</span><span class="ename">背单词</span><span class="esub"></span><button type="button" class="ebtn">打卡</button></div></div></section>
   <p class="extra"><span>不常用: <a href="#flight" data-tab="flight">长途飞行</a> · <a href="#drive" data-tab="drive">长途开车</a></span><a class="kneebtn" href="#knee" data-tab="knee">左膝专用</a></p>
   <nav class="bar" aria-label="训练日"><div class="tabs"><a class="tab" href="#daily" data-tab="daily">日常</a><a class="tab" href="#leg" data-tab="leg">腿</a><a class="tab" href="#back" data-tab="back">背</a><a class="tab" href="#core" data-tab="core">核心臀</a><a class="tab" href="#upper" data-tab="upper">肩胸臂</a></div></nav>
   <section class="panel" id="p-daily" data-tab="daily" hidden>
@@ -330,24 +332,41 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
   })();
   (function(){
     var el=document.getElementById('eye-row'); if(!el) return;
-    var KEY='gym-eye', wk='日一二三四五六', list=[];
+    var KEY='gym-eye', wk='日一二三四五六', list=[], wel=document.getElementById('word-row'), dd=document.getElementById('daily-date'), WKEY='gym-word', words=[];
     var ph=[{a:'2026-12-14',b:'2027-01-04',d:[0,1,2,3,4,5,6],t:'阶段 1 每天, 到 1/4'},{a:'2027-01-05',b:'2027-07-03',d:[2,4,6],t:'阶段 2 每周二四六, 到 7/3'},{a:'2027-07-07',b:'2028-07-05',d:[3,6],t:'阶段 3 每周三六, 到 2028/7/5'},{a:'2028-07-08',b:'9999-12-31',d:[6],t:'阶段 4 每周六, 长期'}];
     try{list=JSON.parse(get(KEY)||'[]')||[]; if(!Array.isArray(list)) list=[]}catch(e){list=[]}
+    try{words=JSON.parse(get(WKEY)||'[]')||[]; if(!Array.isArray(words)) words=[]}catch(e){words=[]}
+    /* an older copy of this page keeps synced word days inside gym-eye as 'w'+date; move them over */
+    (function(){var mv=list.filter(function(x){return String(x).charAt(0)==='w'}); if(!mv.length) return;
+      list=list.filter(function(x){return String(x).charAt(0)!=='w'});
+      mv.forEach(function(x){x=x.slice(1); if(words.indexOf(x)<0) words.push(x)}); words.sort();
+      try{localStorage.setItem(KEY,JSON.stringify(list)); localStorage.setItem(WKEY,JSON.stringify(words))}catch(e){}})();
     function td(){return new Date().toLocaleDateString('en-CA')}
     function toDate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
     function fmt(s){var d=toDate(s);return (d.getMonth()+1)+'/'+d.getDate()+' 周'+wk[d.getDay()]}
     function phase(s){for(var i=0;i<ph.length;i++){if(s>=ph[i].a&&s<=ph[i].b&&ph[i].d.indexOf(toDate(s).getDay())>=0) return ph[i]} return null}
     function next(s){var d=toDate(s);for(var i=0;i<14;i++){d.setDate(d.getDate()+1);var x=d.toLocaleDateString('en-CA');if(phase(x)) return x} return null}
     function paint(){
-      var now=td(), p=phase(now), done=list.indexOf(now)>=0, nx=next(now), nt=nx?'下次 '+fmt(nx):'计划已结束';
-      el.className='eyerow '+(done?'ok':p?'due':'rest');
-      el.querySelector('.ename').textContent='眼睛练习 · '+(done?'今天已练':p?'今天该练':'今天不用练');
-      el.querySelector('.esub').textContent=fmt(now)+' · '+(done||!p?nt:p.t);
+      var now=td(), p=phase(now), done=list.indexOf(now)>=0, nx=next(now), tm=toDate(now); tm.setDate(tm.getDate()+1);
+      el.className='eyerow '+(done?'ok':p?'due':'rest'); el.title=p?p.t:'';
+      el.querySelector('.esub').textContent=(!done&&p)?'今天该练':nx?(nx===tm.toLocaleDateString('en-CA')?'明天要练':'下次周'+wk[toDate(nx).getDay()]):(done?'今天已练':'已结束');
       var b=el.querySelector('.ebtn'); b.textContent=done?'✓':p?'打卡':'补打'; b.setAttribute('aria-pressed',done?'true':'false');
+      if(dd) dd.textContent=fmt(now);
+      if(wel){
+        var wd=words.indexOf(now)>=0, n=0, d=toDate(now);
+        while(words.indexOf(d.toLocaleDateString('en-CA'))>=0){n++; d.setDate(d.getDate()-1)}
+        wel.className='eyerow '+(wd?'ok':'due');
+        wel.querySelector('.esub').textContent=wd?'连续 '+n+' 天':'还没背';
+        var wb=wel.querySelector('.ebtn'); wb.textContent=wd?'✓':'打卡'; wb.setAttribute('aria-pressed',wd?'true':'false');
+      }
     }
     el.querySelector('.ebtn').addEventListener('click',function(){
       var now=td(), i=list.indexOf(now); if(i>=0) list.splice(i,1); else list.push(now);
       set(KEY,JSON.stringify(list)); paint();
+    });
+    if(wel) wel.querySelector('.ebtn').addEventListener('click',function(){
+      var now=td(), i=words.indexOf(now); if(i>=0) words.splice(i,1); else words.push(now);
+      set(WKEY,JSON.stringify(words)); paint();
     });
     document.addEventListener('visibilitychange',function(){if(!document.hidden) paint()});
     paint();
@@ -397,9 +416,11 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
     function eq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
     /* Every record is one item: id -> [value, time changed]. value 0 means removed, so an undo travels to the other device too. */
     function derive(){
-      var o={}, now=td(), s=J('gym-stamps',{}), e=J('gym-eye',[]), d=J('gym-done',{}), r=J('gym-rounds',{}), c=J('gym-cheer',{});
+      var o={}, now=td(), s=J('gym-stamps',{}), e=J('gym-eye',[]), w=J('gym-word',[]), d=J('gym-done',{}), r=J('gym-rounds',{}), c=J('gym-cheer',{});
       Object.keys(s).forEach(function(k){(Array.isArray(s[k])?s[k]:[]).forEach(function(x){o['s|'+k+'|'+x]=1})});
       (Array.isArray(e)?e:[]).forEach(function(x){o['e|'+x]=1});
+      /* word days travel as 'e|w'+date so that an older copy of the page keeps them instead of deleting them */
+      (Array.isArray(w)?w:[]).forEach(function(x){o['e|w'+x]=1});
       if(d.day===now) Object.keys(d.keys||{}).forEach(function(k){o['d|'+now+'|'+k]=1});
       if(r.day===now&&(r.n||r.shown)) o['r|'+now]=[r.n||0,r.shown||0];
       if(c.day===now) Object.keys(c.tabs||{}).forEach(function(k){o['c|'+now+'|'+k]=1});
@@ -429,18 +450,18 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
       return false;
     }
     function apply(doc){
-      var now=td(), s={}, e=[], dk={}, r=[0,0], ct={}, want={}, id, p, v;
+      var now=td(), s={}, e=[], w=[], dk={}, r=[0,0], ct={}, want={}, id, p, v;
       for(id in doc){
         v=doc[id][0]; if(!v) continue; p=id.split('|');
         if(p[0]==='s') (s[p[1]]=s[p[1]]||[]).push(p[2]);
-        else if(p[0]==='e') e.push(p[1]);
+        else if(p[0]==='e'){if(p[1].charAt(0)==='w') w.push(p[1].slice(1)); else e.push(p[1])}
         else if(p[1]!==now) continue;
         else if(p[0]==='d') dk[p.slice(2).join('|')]=1;
         else if(p[0]==='r') r=v;
         else if(p[0]==='c') ct[p[2]]=1;
       }
       Object.keys(s).forEach(function(k){s[k].sort(); s[k]=s[k].slice(-30); s[k].forEach(function(x){want['s|'+k+'|'+x]=1})});
-      e.sort(); e.forEach(function(x){want['e|'+x]=1});
+      e.sort(); e.forEach(function(x){want['e|'+x]=1}); w.sort(); w.forEach(function(x){want['e|w'+x]=1});
       Object.keys(dk).forEach(function(k){want['d|'+now+'|'+k]=1});
       if(r[0]||r[1]) want['r|'+now]=[r[0]||0,r[1]||0];
       Object.keys(ct).forEach(function(k){want['c|'+now+'|'+k]=1});
@@ -448,7 +469,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
       if(same){for(id in want){if(!(id in have)||!eq(have[id],want[id])){same=false;break}}}
       if(same) return false;
       var os=J('gym-stamps',{}); Object.keys(os).forEach(function(k){if(!s[k]) s[k]=[]});
-      put('gym-stamps',JSON.stringify(s)); put('gym-eye',JSON.stringify(e));
+      put('gym-stamps',JSON.stringify(s)); put('gym-eye',JSON.stringify(e)); put('gym-word',JSON.stringify(w));
       put('gym-done',JSON.stringify({day:now,keys:dk}));
       put('gym-rounds',JSON.stringify({day:now,n:r[0]||0,shown:r[1]||0}));
       put('gym-cheer',JSON.stringify({day:now,tabs:ct}));
