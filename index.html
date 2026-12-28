@@ -423,13 +423,13 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
     function last(k){var a=data[k]||[];return a.length?a[a.length-1]:null}
     function ago(s){return Math.round((toDate(td())-toDate(s))/86400000)}
     function paintStamps(){
-      var oldest=null, oldestKey=null, all=true, now=td(), any=Object.keys(names).some(function(k){return last(k)===now});
+      var oldest=null, oldestKey=null, all=true, now=td();
       Object.keys(names).forEach(function(k){var l=last(k); if(!l){all=false} else if(oldest===null||l<oldest){oldest=l;oldestKey=k}});
       document.querySelectorAll('.stamp').forEach(function(el){
         var k=el.dataset.day, l=last(k), t=el.querySelector('.slast'), b=el.querySelector('.sbtn');
         var isToday=l===now;
         if(!l){t.textContent='还没打卡'}
-        else{var isOld=all&&k===oldestKey&&!isToday; t.textContent=isToday?'今天':isOld?(any?'下次练':'就是今天'):l.slice(5)}
+        else{var isOld=all&&k===oldestKey&&!isToday; t.textContent=isToday?'今天':isOld?'轮到我了':l.slice(5)}
         b.textContent=isToday?'取消':'打卡';
         b.setAttribute('aria-label',(isToday?'取消今天的打卡: ':'打卡: 今天练了')+names[k]);
         el.classList.toggle('today',isToday);
