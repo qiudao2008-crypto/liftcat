@@ -41,6 +41,8 @@ h1{font-size:26px;line-height:1.2;margin:0 0 10px;letter-spacing:.02em;display:f
 .hero h1{flex:none;display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(44px,15vw,60px);line-height:72px;letter-spacing:0;white-space:nowrap}
 .hero .logo{width:72px;height:72px}
 .hero .hword{display:block;flex:none;height:clamp(32px,10.2vw,54px);width:auto;color:var(--accent)}
+/* size the wordmark from the card's own width, not the screen's: on the folded iPhone Duo a system strip takes part of the screen */
+@supports (height:1cqw){.hero{container-type:inline-size}.hero .hword{height:clamp(26px,calc((100cqw - 176px)/4.2),54px)}}
 .hero .rules{margin-left:auto;text-align:right;align-items:flex-end;gap:0;font-size:13px;line-height:1.5;white-space:nowrap}
 @media (max-width:560px){.hero .rules{font-size:12px;line-height:1.4}.hero .rules span{display:block}.hero .rules .c,.hero .rules .w{display:none}}
 .hero .rules i{font-style:normal}
