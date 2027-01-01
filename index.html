@@ -417,7 +417,7 @@ p.extra a.kneebtn{border-color:#b7a3ea;color:#8e6fd8}
     function paint(){
       var now=td(), p=phase(now), done=list.indexOf(now)>=0, nx=next(now), tm=toDate(now); tm.setDate(tm.getDate()+1);
       el.className='eyerow '+(done?'ok':p?'due':'rest'); el.title=p?p.t:'';
-      el.querySelector('.esub').textContent=(!done&&p)?'今天该练':nx?(nx===tm.toLocaleDateString('en-CA')?'明天要练':'下次周'+wk[toDate(nx).getDay()]):(done?'今天已练':'已结束');
+      el.querySelector('.esub').textContent=done?'':p?'今天该练':nx?(nx===tm.toLocaleDateString('en-CA')?'明天要练':'下次周'+wk[toDate(nx).getDay()]):'已结束';
       var b=el.querySelector('.ebtn'); b.textContent=done?'✓':p?'打卡':'补打'; b.setAttribute('aria-pressed',done?'true':'false');
       if(dd) dd.textContent=fmt(now);
       if(wel){
